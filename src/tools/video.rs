@@ -32,19 +32,26 @@ const RATE: u32 = 48000;
 
 /// Fingerprint of the picture alone, without its container.
 fn picture(path: &Path) -> Result<String> {
-    let out = media::ffmpeg()
+    // Probe encoded packets directly. Some FFmpeg distributions omit the streamhash muxer.
+    use sha2::{Digest, Sha256};
+    let out = crate::command("ffprobe")
+        .args(media::LOCAL)
+        .args(["-v", "error", "-select_streams", "v:0", "-show_packets", "-show_data_hash", "sha256"])
+        .args(["-show_entries", "packet=data_hash", "-of", "default=nw=1"])
         .arg("-i")
         .arg(path)
-        .args(["-map", "0:v:0", "-c", "copy", "-f", "streamhash", "-hash", "md5", "-"])
         .output()
-        .map_err(|e| media::missing(e, "ffmpeg"))?;
+        .map_err(|e| media::missing(e, "ffprobe"))?;
+    ensure!(out.status.success(), "Cannot probe {}: {}", files::show(path), String::from_utf8_lossy(&out.stderr).trim());
     let text = String::from_utf8_lossy(&out.stdout);
-    text.trim()
-        .rsplit('=')
-        .next()
-        .filter(|t| out.status.success() && t.len() == 32)
-        .map(str::to_owned)
-        .with_context(|| format!("The picture of {} cannot be read", files::show(path)))
+    let mut packets = text.lines().filter_map(|line| line.strip_prefix("data_hash=SHA256:")).peekable();
+    ensure!(packets.peek().is_some(), "No video packet hashes for {}", files::show(path));
+    let mut digest = Sha256::new();
+    for packet in packets {
+        ensure!(packet.len() == 64 && packet.bytes().all(|b| b.is_ascii_hexdigit()), "Invalid video packet hash");
+        digest.update(packet.as_bytes());
+    }
+    Ok(format!("{:x}", digest.finalize()))
 }
 /// How much later the sound of a file comes than it should, in ms, judged by
 /// its loudest seconds.

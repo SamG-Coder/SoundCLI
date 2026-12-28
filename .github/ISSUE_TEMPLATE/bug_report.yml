@@ -1,0 +1,24 @@
+name: Bug report
+description: Reproduce a failure with generated media
+body:
+  - type: markdown
+    attributes:
+      value: Please use synthetic media. Remove paths, secrets and personal information. Report sensitive issues privately as described in SECURITY.md.
+  - type: textarea
+    id: environment
+    attributes:
+      label: OS, SoundCLI version, build features and FFmpeg version
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal commands or MCP requests
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result, including any error code
+    validations:
+      required: true

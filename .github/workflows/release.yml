@@ -1,0 +1,27 @@
+name: Package review candidate
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: choco install ffmpeg -y --no-progress
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo check --locked --no-default-features --all-targets
+      - run: cargo test --locked --no-fail-fast
+      - run: cargo build --release --locked --bins
+      - run: ./scripts/package.ps1 -Source
+      - run: ./scripts/package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SoundCLI-candidate
+          if-no-files-found: error
+          path: |
+            dist/*.zip
+            dist/*.sha256

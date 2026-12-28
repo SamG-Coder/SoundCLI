@@ -1,0 +1,27 @@
+{
+  "soundcli": "session/1",
+  "title": "Podcast",
+  "tempo": 90,
+  "tracks": [
+    {
+      "name": "Host",
+      "role": "lead-vocal",
+      "about": "Add the recording: add tracks.Host.clips = {\"file\": \"takes/host.wav\", \"at\": \"0:08\"}",
+      "clips": [],
+      "fx": "speech",
+      "to": "Voices"
+    },
+    {"name": "Guest", "role": "lead-vocal", "clips": [], "fx": "speech", "to": "Voices"},
+    {
+      "name": "Music",
+      "role": "music",
+      "about": "A short theme. Replace parts with clips for music of your own",
+      "instrument": "electric-piano",
+      "parts": [{"at": "1", "chords": "Cmaj9 | Am9 | Fmaj9 | G13", "play": {"style": "arp", "order": "up-down"}}, {"at": "5", "chords": "Cmaj9"}],
+      "fx": "duck by=Voices amount=12 release=600",
+      "gain": -6
+    }
+  ],
+  "buses": [{"name": "Voices", "fx": "compressor ratio=2 attack=15"}],
+  "master": {"loudness": "podcast"}
+}

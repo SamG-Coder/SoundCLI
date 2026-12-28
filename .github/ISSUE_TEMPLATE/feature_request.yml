@@ -1,0 +1,13 @@
+name: Feature request
+description: Describe a workflow or measurement
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What do you need to accomplish?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Suggested input, result and a way to verify it with synthetic data

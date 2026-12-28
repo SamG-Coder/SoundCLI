@@ -1,0 +1,74 @@
+[package]
+name = "soundcli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "A sound studio for AI agents: write, record, mix, master, measure and repair sound from one command line or over MCP"
+license = "MIT"
+repository = "https://github.com/SamG-Coder/SoundCLI"
+readme = "README.md"
+keywords = ["audio", "ai", "mcp", "mixing", "mastering"]
+categories = ["multimedia::audio", "command-line-utilities"]
+default-run = "soundcli"
+include = [
+    "/src/**/*.rs", "/tests/**/*.rs", "/examples/*.json", "/docs/*.md",
+    "/assets/FiraSans-*.ttf", "/assets/FiraSans-License.txt", "/assets/recorder.png",
+    "/assets/audition.png", "/experiments/README.md", "/build.rs", "/Cargo.lock",
+    "/LICENSE", "/THIRD-PARTY.txt", "/*.md", "/rustfmt.toml", "/scripts/package.ps1",
+]
+
+[[bin]]
+name = "soundcli"
+path = "src/bin/soundcli.rs"
+
+# The recorder window by itself, for a double click.
+[[bin]]
+name = "soundcli-recorder"
+path = "src/bin/soundcli-recorder.rs"
+
+[features]
+default = ["record"]
+# Microphone input. Linux needs the ALSA development package to build it.
+record = ["dep:cpal", "dep:crossbeam-queue"]
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+cpal = { version = "0.17.3", default-features = false, optional = true }
+crossbeam-queue = { version = "0.3.14", optional = true }
+fontdue = "0.9"
+image = { version = "0.25", default-features = false, features = ["png"] }
+midly = { version = "0.5.3", default-features = false, features = ["std", "alloc"] }
+rayon = "1"
+rustfft = "6"
+rustysynth = "1.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+tempfile = "3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+# Transforms and pictures come from other crates. Fast ones keep the tests short.
+[profile.dev.package."*"]
+opt-level = 3
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[lints.clippy]
+# All effects share one form, because some of them change the length.
+ptr_arg = "allow"

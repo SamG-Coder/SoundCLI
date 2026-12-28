@@ -1,0 +1,86 @@
+{
+  "soundcli": "session/1",
+  "title": "Song",
+  "tempo": 96,
+  "meter": "4/4",
+  "key": "C major",
+  "loose": 0.25,
+  "sections": [["1", "Intro"], ["5", "Verse"], ["13", "Chorus"], ["21", "Outro"]],
+  "tracks": [
+    {
+      "name": "Drums",
+      "instrument": "drums",
+      "parts": [
+        {"at": "4", "pattern": {"tom-high": "........x.x.....", "tom-low": "............x.x.", "snare": "......oo........"}},
+        {"at": "5", "times": 7, "pattern": {"kick": "x.......x.x.....", "snare": "....x.......x...", "hat": "x.o.x.o.x.o.x.o."}},
+        {"at": "12", "pattern": {"kick": "x.......x.......", "snare": "....x.....x.xxxX", "hat": "x.o.x.o.x......."}},
+        {"at": "13", "pattern": {"crash": "X..............."}},
+        {"at": "13", "times": 7, "pattern": {"kick": "x.....x.x.x.....", "snare": "....X.......X..o", "ride": "x.x.x.x.x.x.x.x."}},
+        {"at": "20", "pattern": {"kick": "x.......x.......", "snare": "....X...x.x.xxxX", "tom-low": "..........x.x.x."}},
+        {"at": "21", "pattern": {"kick": "x...............", "crash": "x..............."}}
+      ],
+      "fx": "drum-bus",
+      "sends": {"Room": -16}
+    },
+    {
+      "name": "Bass",
+      "instrument": "bass-guitar",
+      "parts": [
+        {"at": "5", "chords": "C | G/B | Am7 | F | C | G/B | F | Gsus4 G", "play": {"line": "1 - . 1 5 - 1 ."}},
+        {"at": "13", "chords": "F | G | Am7 | C/E | F | G | C | C", "play": {"line": "1 - 1 . 1 5 8 5"}},
+        {"at": "21", "chords": "F | C/E | Dm7 G7 | C", "play": {"line": "1 - - - - - - -"}}
+      ],
+      "fx": "bass-solid | duck by=Drums amount=3",
+      "gain": 0
+    },
+    {
+      "name": "Guitar",
+      "instrument": "acoustic-guitar",
+      "parts": [
+        {"at": "1", "chords": "C | G/B | Am7 | F", "play": {"style": "pick"}},
+        {"at": "5", "chords": "C | G/B | Am7 | F | C | G/B | F | Gsus4 G", "play": {"style": "strum"}},
+        {"at": "13", "chords": "F | G | Am7 | C/E | F | G | C | C", "play": {"style": "strum", "pattern": "D.DUXUDU"}},
+        {"at": "21", "chords": "F | C/E | Dm7 G7 | C", "play": {"style": "pick"}}
+      ],
+      "fx": "high-pass freq=110 | bell freq=300 gain=-3 | carve by=Melody amount=4",
+      "gain": -7,
+      "pan": -0.35,
+      "sends": {"Room": -14}
+    },
+    {
+      "name": "Piano",
+      "instrument": "piano",
+      "parts": [
+        {"at": "9", "chords": "C | G/B | F | Gsus4 G"},
+        {"at": "13", "chords": "F | G | Am7 | C/E | F | G | C | C", "play": {"style": "stabs", "pattern": "x..x..x.", "centre": "C5"}},
+        {"at": "21", "chords": "F | C/E | Dm7 G7 | C", "play": {"low": true}}
+      ],
+      "fx": "high-pass freq=120 | carve by=Melody amount=4",
+      "gain": -8,
+      "pan": 0.35,
+      "sends": {"Room": -12}
+    },
+    {
+      "name": "Strings",
+      "instrument": "strings",
+      "parts": [{"at": "13", "chords": "F | G | Am7 | C/E | F | G | C | C", "play": {"centre": "E5"}}, {"at": "21", "chords": "F | C/E | Dm7 G7 | C", "play": {"centre": "C5"}}],
+      "fx": "high-pass freq=220 | carve by=Melody amount=3",
+      "gain": [["13", -12], ["20", -9], ["24", -14]],
+      "sends": {"Room": -9}
+    },
+    {
+      "name": "Melody",
+      "role": "lead",
+      "instrument": "electric-piano",
+      "parts": [
+        {"at": "5", "notes": "G4:1/8 A4 C5:1/4 E5:1/8 D5 C5:1/4 | B4:1/8 C5 D5:1/4 B4:1/8 A4 G4:1/4 | A4:1/8 C5 E5:1/4 D5:1/8 C5 A4:1/4 | C5:1/2 A4:1/4 F4 | G4:1/8 A4 C5:1/4 E5:1/8 D5 C5:1/4 | D5:1/4 B4:1/8 C5 D5:1/2 | C5:1/4 A4 F4 A4 | G4:1/2. R:1/4"},
+        {"at": "13", "notes": "A4:1/4 C5 F5:1/2 | G5:1/4 D5 B4:1/2 | C5:1/4 E5 A5:1/2 | G5:1/4 E5 C5:1/2 | A4:1/4 C5 F5 E5 | D5 B4 G4 B4 | C5:4 | R:4"}
+      ],
+      "fx": "delay time=1/8. mix=0.15",
+      "gain": -2,
+      "sends": {"Room": -12}
+    }
+  ],
+  "buses": [{"name": "Room", "about": "One shared room keeps the band together", "fx": "reverb kind=room decay=1.4 mix=1 | high-pass freq=200"}],
+  "master": {"fx": "master-gentle", "loudness": -14, "ceiling": -1}
+}

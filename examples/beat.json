@@ -1,0 +1,54 @@
+{
+  "soundcli": "session/1",
+  "title": "Beat",
+  "tempo": 82,
+  "key": "F minor",
+  "swing": {"amount": 0.55, "note": "1/16"},
+  "loose": 0.3,
+  "sections": [["1", "Intro"], ["5", "A"], ["13", "B"], ["21", "End"]],
+  "tracks": [
+    {
+      "name": "Drums",
+      "instrument": {"type": "lofi-drums", "pieces": {"kick": {"gain": -3}}},
+      "parts": [
+        {"at": "5", "until": "13", "pattern": {"kick": "x.....x...x.....", "snare": "....x..o....x...", "hat": "x.xox.x.x.xox.xo"}},
+        {"at": "13", "until": "21", "pattern": {"kick": "x..x..x...x..x..", "snare": "....x..o....x..o", "hat": "x.xox.xrx.xox.xo", "open-hat": "..............x."}},
+        {"at": "21", "pattern": {"kick": "x...............", "crash": "x..............."}}
+      ],
+      "fx": "saturate kind=tape drive=4 | low-pass freq=11000",
+      "sends": {"Room": -18}
+    },
+    {
+      "name": "Bass",
+      "instrument": "muted-bass",
+      "parts": [{"at": "5", "chords": "Fm9 | Dbmaj9 | Bbm9 | C7#9", "until": "21", "play": {"pattern": "x..x..x...o.x...", "steps": "1/16"}}, {"at": "21", "notes": "F1:4"}],
+      "fx": "bass-solid | duck by=Drums amount=4",
+      "gain": -1
+    },
+    {
+      "name": "Keys",
+      "instrument": "reed-piano",
+      "parts": [
+        {"at": "1", "chords": "Fm9 | Dbmaj9 | Bbm9 | C7#9", "until": "13"},
+        {"at": "13", "chords": "Fm9 | Dbmaj9 | Bbm9 | C7#9", "until": "21", "play": {"style": "stabs", "pattern": "x..o..x.........", "steps": "1/16", "gate": 1.6}},
+        {"at": "21", "chords": "Fm9"}
+      ],
+      "fx": "tremolo time=1/8t depth=0.25 | low-pass freq=5000 | chorus mix=0.3 | carve by=Melody amount=4",
+      "gain": -5,
+      "sends": {"Room": -12}
+    },
+    {
+      "name": "Melody",
+      "role": "lead",
+      "instrument": "vibraphone",
+      "parts": [{"at": "13", "times": 2, "notes": "R:1/4 C5:1/8 Eb5 G5:1/4 F5:1/8 Eb5 | C5:1/2 R:1/2 | R:1/4 Db5:1/8 F5 Ab5:1/4 G5:1/8 F5 | E5:1/2 R:1/2"}],
+      "fx": "delay time=1/8. feedback=0.35 mix=0.25",
+      "gain": -6,
+      "pan": 0.25,
+      "sends": {"Room": -10}
+    },
+    {"name": "Vinyl", "instrument": "vinyl", "parts": [{"at": "1", "length": "22 bars", "notes": "C4:88"}], "gain": -20}
+  ],
+  "buses": [{"name": "Room", "fx": "reverb kind=plate decay=1.8 mix=1 | high-pass freq=250"}],
+  "master": {"fx": "compressor ratio=2 attack=30 low-cut=150 | low-pass freq=15000", "loudness": -14, "ceiling": -1}
+}

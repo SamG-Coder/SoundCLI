@@ -160,7 +160,7 @@ impl Screen {
             .map(|t| RECT { left: self.px(t.area[0]), top: self.px(t.area[1]), right: self.px(t.area[0] + t.area[2]), bottom: self.px(t.area[1] + t.area[3]) })
             .collect();
         let Some(b) = &mut self.back else { return };
-        for (o, p) in b.pixels().chunks_exact_mut(4).zip(c.img.pixels()) {
+        for (o, p) in b.pixels().as_chunks_mut::<4>().0.iter_mut().zip(c.img.pixels()) {
             (o[0], o[1], o[2]) = (p.0[2], p.0[1], p.0[0]);
         }
         for ((t, font), mut area) in list.iter().zip(fonts).zip(areas) {
@@ -256,7 +256,7 @@ fn icon(size: i32) -> HICON {
         Some(c)
     };
     let (Some(art), Some(shape), Some(mut b)) = (draw([16, 26, 41], Some([228, 62, 82])), draw([255; 3], None), Back::new(size, size)) else { return null_mut() };
-    for (o, (p, a)) in b.pixels().chunks_exact_mut(4).zip(art.img.pixels().zip(shape.img.pixels())) {
+    for (o, (p, a)) in b.pixels().as_chunks_mut::<4>().0.iter_mut().zip(art.img.pixels().zip(shape.img.pixels())) {
         o.copy_from_slice(&[p.0[2], p.0[1], p.0[0], a.0[0]]);
     }
     // SAFETY: CreateIconIndirect copies both bitmaps.

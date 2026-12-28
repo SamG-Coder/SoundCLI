@@ -621,7 +621,7 @@ mod tests {
             SCREEN.with_borrow_mut(|s| {
                 let b = s.back.as_mut().unwrap();
                 let (w, h) = b.size;
-                let raw: Vec<u8> = b.pixels().chunks_exact(4).flat_map(|p| [p[2], p[1], p[0]]).collect();
+                let raw: Vec<u8> = b.pixels().as_chunks::<4>().0.iter().flat_map(|p| [p[2], p[1], p[0]]).collect();
                 image::RgbImage::from_raw(w as u32, h as u32, raw).unwrap().save(std::path::Path::new(&d).join("window.png")).unwrap();
             });
         }

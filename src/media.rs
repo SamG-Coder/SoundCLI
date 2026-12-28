@@ -216,7 +216,7 @@ impl Pcm {
             Store::Disk(file, _) => {
                 let mut raw = vec![0u8; (b - a) * 8];
                 read_at(file, &mut raw, a as u64 * 8)?;
-                for (s, d) in raw.chunks_exact(8).zip(&mut out[at..]) {
+                for (s, d) in raw.as_chunks::<8>().0.iter().zip(&mut out[at..]) {
                     *d = [f32::from_le_bytes([s[0], s[1], s[2], s[3]]), f32::from_le_bytes([s[4], s[5], s[6], s[7]])];
                 }
             }
@@ -325,7 +325,7 @@ pub fn decode(path: &Path, info: &AudioInfo, opt: &Decode) -> Result<Pcm> {
         if n > 0 && whole == 0 {
             continue;
         }
-        let samples = block[..whole].chunks_exact(4).map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]]));
+        let samples = block[..whole].as_chunks::<4>().0.iter().copied().map(f32::from_le_bytes);
         let mut part: Vec<f32> = if channels == 1 { samples.flat_map(|x| [x, x]).collect() } else { samples.collect() };
         if let Some(bad) = part.iter().position(|v| !v.is_finite()) {
             bail!("Non-finite sample at {:.3} s", (written + bad / 2) as f64 / rate as f64);

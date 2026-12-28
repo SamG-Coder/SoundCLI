@@ -416,7 +416,7 @@ impl Interpolator {
             let w = &x[i - Self::BEFORE..=i + Self::AFTER];
             for h in &self.taps {
                 let mut acc = [0f32; 8];
-                for (p, q) in h.chunks_exact(8).zip(w.chunks_exact(8)) {
+                for (p, q) in h.as_chunks::<8>().0.iter().zip(w.as_chunks::<8>().0) {
                     for k in 0..8 {
                         acc[k] += p[k] * q[k];
                     }

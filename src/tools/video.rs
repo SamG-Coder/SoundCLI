@@ -63,7 +63,7 @@ fn later(want: &[dsp::Frame], got: &[dsp::Frame]) -> Option<f64> {
     }
     let c = dsp::correlate(p, q, reach, false);
     let i = (0..c.len()).max_by(|i, j| c[*i].total_cmp(&c[*j]))?;
-    (c[i] > 0.5).then(|| (i as f64 - reach as f64) * 1000. / RATE as f64)
+    (c[i] > 0.5).then_some((i as f64 - reach as f64) * 1000. / RATE as f64)
 }
 fn mux(v: &Values) -> Result<Value> {
     let (film, sound) = (files::input(v.text("video").unwrap_or(""))?, files::input(v.text("sound").unwrap_or(""))?);

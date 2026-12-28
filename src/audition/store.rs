@@ -136,7 +136,7 @@ impl Table {
             at += len;
             Ok(part)
         };
-        let times = if head["irregular"] == true { Some(take(rows * 8)?.chunks_exact(8).map(|b| f64::from_le_bytes(b.try_into().unwrap())).collect()) } else { None };
+        let times = if head["irregular"] == true { Some(take(rows * 8)?.as_chunks::<8>().0.iter().copied().map(f64::from_le_bytes).collect()) } else { None };
         let columns = head["columns"]
             .as_array()
             .context("Table without columns")?
@@ -145,7 +145,7 @@ impl Table {
                 Ok(Column {
                     name: c["name"].as_str().context("Unnamed column")?.into(),
                     unit: c["unit"].as_str().unwrap_or("").into(),
-                    values: take(rows * 4)?.chunks_exact(4).map(|b| f32::from_le_bytes(b.try_into().unwrap())).collect(),
+                    values: take(rows * 4)?.as_chunks::<4>().0.iter().copied().map(f32::from_le_bytes).collect(),
                 })
             })
             .collect::<Result<_>>()?;

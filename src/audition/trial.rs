@@ -194,7 +194,7 @@ fn value(issue: &Issue, key: &str) -> f64 {
 
 /// Frequency range a finding is about, if it is about one.
 pub fn range(issue: &Issue) -> Option<(f64, f64)> {
-    let hz = |v: f64, by: f64| v.is_finite().then(|| (v / by, v * by));
+    let hz = |v: f64, by: f64| v.is_finite().then_some((v / by, v * by));
     match issue.category.as_str() {
         "part-harsh" => Some((2000., 8000.)),
         "part-boomy" => Some((60., 250.)),
